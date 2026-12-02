@@ -6,6 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/CenasIA/Menu_IA.unity
+    guid: ed8b50ded20722d4283ff8b377b206a8
+  - enabled: 1
     path: Assets/ThirdParty/Tiny Teacup Studio/Military Base Pack/Demo/DemoScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/CenasIA/BaseMilitar.unity
+    guid: f29f4cfaa63305044a427f8f4e6560a7
+  - enabled: 1
+    path: Assets/Scenes/CenasIA/Vitoria_IA.unity
+    guid: 36abb2756b3842b4683a682a449491d2
+  - enabled: 1
+    path: Assets/Scenes/CenasIA/Derrota_IA.unity
+    guid: 27783ae51e7ef0740b86a4b107c726e8
   m_configObjects: {}
