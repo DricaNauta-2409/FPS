@@ -14,15 +14,16 @@ public class Enemy : MonoBehaviour
     [UnitHeaderInspectable("Ranges")]
     [SerializeField] private float chaseRange = 10f;
     [SerializeField] private float attackRange = 10f;
-
-    // Sincronizado com a animação "Shoot" (40 frames a 24 fps = 1,667 s).
-    // O Animator reinicia a animação em 95% dela, então um ciclo dura 1,667 x 0,95 = 1,583 s.
+    
     [SerializeField] private float timeBetweenAttacks = 1.583f;
 
-    // Momento da animação em que a pata da frente está no alto (frame 11 = 0,458 s).
-    // É aqui que a bala sai. Ajuste se quiser o tiro um pouco antes ou depois.
+
     [SerializeField] private float shootDelay = 0.458f;
 
+    [SerializeField] private AudioClip bulletSound;
+    [SerializeField] private float bulletSoundVolume;
+    [SerializeField] private Vector2 shootPitch;
+    
     private float nextShootTime;
     private bool isAttackingNow;
     private Collider[] myColliders;
@@ -84,6 +85,8 @@ public class Enemy : MonoBehaviour
         // Assim não importa como a animação mexe o corpo, a bala sempre vai no player.
         Vector3 direction = player.position - firepoint.position;
         GameObject bullet = Instantiate(Bullet, firepoint.position, Quaternion.LookRotation(direction));
+        float pith = Random.Range(shootPitch.x, shootPitch.y);
+        AudioManager.Instance.PlaySFX(bulletSound, bulletSoundVolume, pith);
 
         // A boca fica dentro do colisor do próprio inimigo,
         // então a bala ignora os colisores dele para não se acertar.
